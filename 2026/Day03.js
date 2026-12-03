@@ -59,7 +59,7 @@ const solver = (data, part2 = false) => {
                   { y: y + dy, x: x - dx },
                   { y: y + dx, x: x + dy },
                   { y: y + dy + dx, x: x + dy - dx },
-                  data.positions,
+                  data,
                 )
               )
                 squaresFound++;
@@ -76,7 +76,7 @@ const solver = (data, part2 = false) => {
                 { y: y + d, x },
                 { y, x: x + d },
                 { y: y + d, x: x + d },
-                data.positions,
+                data,
               )
             )
               squaresFound++;
@@ -94,16 +94,25 @@ const solver = (data, part2 = false) => {
  * @param {{y: number, x: number}}} bottomLeft Bottom left corner coordinates
  * @param {{y: number, x: number}} topRight Top right corner coordinates
  * @param {{y: number, x: number}}`} bottomRight Bottom right corner coordinates
- * @param {Set<string>} data All position coordinate strings
+ * @param {{positions: Set<string>, maxY: number, maxX: number}} data Input data
  * @returns {boolean} True if all three corners are found in the positions data set
  */
-const checkOtherCorners = (bottomLeft, topRight, bottomRight, positions) => {
+const checkOtherCorners = (bottomLeft, topRight, bottomRight, data) => {
   // If potential bottom left corner found
-  if (positions.has(getCoord(bottomLeft.y, bottomLeft.x))) {
+  if (
+    inBounds(bottomLeft, data) &&
+    data.positions.has(getCoord(bottomLeft.y, bottomLeft.x))
+  ) {
     // If potential top right corner found
-    if (positions.has(getCoord(topRight.y, topRight.x))) {
+    if (
+      inBounds(topRight, data) &&
+      data.positions.has(getCoord(topRight.y, topRight.x))
+    ) {
       // If bottom right corner found
-      if (positions.has(getCoord(bottomRight.y, bottomRight.x))) {
+      if (
+        inBounds(bottomRight, data) &&
+        data.positions.has(getCoord(bottomRight.y, bottomRight.x))
+      ) {
         return true;
       }
     }
@@ -112,9 +121,26 @@ const checkOtherCorners = (bottomLeft, topRight, bottomRight, positions) => {
 };
 
 /**
+ * Check if the given coordinates are inbounds of the map
+ * @param {{y: number, x: number}}} Coordinates
+ * @param {{positions: Set<string>, maxY: number, maxX: number}} data Input data
+ * @returns {boolean} True if the coordinates are in bounds
+ */
+const inBounds = (coordinates, data) => {
+  return (
+    coordinates.y >= 0 &&
+    coordinates.y < data.maxY &&
+    coordinates.x >= 0 &&
+    coordinates.x < data.maxX
+  );
+};
+
+/**
  * Get the coordinate string
  * @param {number} y Y coordinate
  * @param {number} x X coordinate
  * @returns {string} Coordinate string
  */
-const getCoord = (y, x) => `${y},${x}`;
+const getCoord = (y, x) => {
+  return `${y},${x}`;
+};
