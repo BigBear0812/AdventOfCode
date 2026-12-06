@@ -1,4 +1,4 @@
-// Puzzle for Day 04: https://adventofcode.com/2026/day/4
+// Puzzle for Day 05: https://adventofcode.com/2026/day/5
 
 /**
  * Main Runner
